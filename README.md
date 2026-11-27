@@ -1,5 +1,7 @@
 # Tripwire - an alarm for your startup
 
+[![tests](https://github.com/narjessbeltaief-lgtm/tripwire/actions/workflows/tests.yml/badge.svg)](https://github.com/narjessbeltaief-lgtm/tripwire/actions/workflows/tests.yml)
+
 Tripwire is a **web platform**. A founder uploads a monthly CSV, and Tripwire:
 1. calculates the key numbers (cash left, customers who come back, cost to win a customer),
 2. finds strange changes early (rolling average + z-score),
@@ -7,6 +9,8 @@ Tripwire is a **web platform**. A founder uploads a monthly CSV, and Tripwire:
 4. links the signals and explains them in simple words,
 5. lets the founder test decisions (what if I spend less on ads?),
 6. gives one piece of advice: Continue, Improve, Pivot, Explore or Re-check, with proof. **The founder decides.**
+
+![Tripwire home screen](docs/screenshot.png)
 
 ## Run it (3 minutes)
 
