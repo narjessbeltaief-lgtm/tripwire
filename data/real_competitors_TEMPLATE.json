@@ -1,0 +1,10 @@
+{
+  "note": "Public pages checked for HTTP access on 2026-11-27. Examples are five product-category pages from ONE real retailer (Tunisianet), not five separate competitors. Add one or more objects to data/sources.json under competitors; omit 'previous'. First run only saves baseline; later run(s) compare against it. Respect each site's terms and robots policy.",
+  "competitors": [
+    {"name": "Tunisianet · laptops", "url": "https://www.tunisianet.com.tn/702-ordinateur-portable"},
+    {"name": "Tunisianet · smartphones", "url": "https://www.tunisianet.com.tn/596-smartphone-tunisie"},
+    {"name": "Tunisianet · printers", "url": "https://www.tunisianet.com.tn/316-imprimante-en-tunisie"},
+    {"name": "Tunisianet · gaming laptops", "url": "https://www.tunisianet.com.tn/681-pc-portable-gamer"},
+    {"name": "Tunisianet · portable computers", "url": "https://www.tunisianet.com.tn/301-pc-portable-tunisie"}
+  ]
+}

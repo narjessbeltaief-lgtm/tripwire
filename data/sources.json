@@ -1,0 +1,25 @@
+{
+  "note": "To watch a real competitor: replace 'url' with its real page address and remove 'previous' (the first run saves a snapshot, the next runs compare with it). Comments live in data/comments.csv (columns: date,text). News is read from live RSS feeds; source and date are kept.",
+  "competitors": [
+    {"name": "Rival Shop (demo)", "url": "data/sources/rival_shop_after.html", "previous": "data/sources/rival_shop_before.html", "observed_on": "2026-06-28"}
+  ],
+  "comments": "data/comments.csv",
+  "comments_label": "Fictional demo comments — replace with real customer feedback before presenting results",
+  "public_source_examples": [
+    {"name": "Tunisianet · laptops", "url": "https://www.tunisianet.com.tn/702-ordinateur-portable", "kind": "Public product category"},
+    {"name": "Tunisianet · smartphones", "url": "https://www.tunisianet.com.tn/596-smartphone-tunisie", "kind": "Public product category"},
+    {"name": "Tunisianet · printers", "url": "https://www.tunisianet.com.tn/316-imprimante-en-tunisie", "kind": "Public product category"},
+    {"name": "Tunisianet · gaming laptops", "url": "https://www.tunisianet.com.tn/681-pc-portable-gamer", "kind": "Public product category"},
+    {"name": "Tunisianet · portable computers", "url": "https://www.tunisianet.com.tn/301-pc-portable-tunisie", "kind": "Public product category"},
+    {"name": "Google News · Tunisian e-commerce", "url": "https://news.google.com/rss/search?q=Tunisie+e-commerce+livraison&hl=fr&gl=TN&ceid=TN:fr", "kind": "Live RSS feed"},
+    {"name": "Google News · Tunisian crafts and tourism", "url": "https://news.google.com/rss/search?q=Tunisie+artisanat+tourisme&hl=fr&gl=TN&ceid=TN:fr", "kind": "Live RSS feed"}
+  ],
+  "news": {
+    "file": "",
+    "search_by_industry": true,
+    "rss": [
+      "https://news.google.com/rss/search?q=Tunisie+e-commerce+livraison&hl=fr&gl=TN&ceid=TN:fr",
+      "https://news.google.com/rss/search?q=Tunisie+artisanat+tourisme&hl=fr&gl=TN&ceid=TN:fr"
+    ]
+  }
+}

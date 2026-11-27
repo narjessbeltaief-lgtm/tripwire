@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102438">
+<title>Tripwire | Business early-warning intelligence</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=20261127-14">
+<script>try{var t=localStorage.getItem('tripwire-theme-v2')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Tripwire home"><span class="brand-mark"><i></i><i></i><i></i></span><span>tripwire<small>BUSINESS INTELLIGENCE</small></span></a>
+  <nav class="top-nav" aria-label="Main navigation"><a href="#s-inside">Performance</a><a href="#s-outside">Market</a><a href="#s-advice">Decision</a></nav>
+  <div class="top-right"><button id="themeToggle" class="ghost theme-toggle" type="button" aria-label="Switch theme">☾ Dark</button><span id="aiBadge" class="badge"><span class="status-dot"></span>Connecting</span><button id="checkLlmBtn" class="ghost" hidden>Verify AI</button><span id="llmNote" class="tag" hidden></span><button id="printBtn" class="ghost" hidden>Export report</button></div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span>EARLY WARNING FOR FOUNDERS</p>
+      <h1>See the signal.<br><em>Act with confidence.</em></h1>
+      <p class="lead">Business health, customer voice and market signals — grounded in your data.</p>
+      <div class="hero-meta"><span><b>01</b> Metrics</span><span><b>02</b> Signals</span><span><b>03</b> Decision</span></div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-copy">
+        <div class="panel-kicker"><span class="live-pulse"></span>TRIPWIRE MONITOR</div>
+        <div class="panel-value">Clarity before<br>the critical moment.</div>
+        <p>Numbers are calculated. Text is read. Evidence stays visible.</p>
+      </div>
+      <div class="panel-visual">
+        <img src="/static/hero-founder.svg" alt="Illustration of a founder reviewing a simple dashboard at her desk">
+        <span class="panel-visual-tag">FOUNDER MODE</span>
+      </div>
+      <div class="panel-foot"><span>Built for Tunisian SMEs</span><span class="panel-mark">TN</span></div>
+    </div>
+  </section>
+
+  <section class="workbench flow-shell" aria-label="Start an analysis">
+    <div class="flow-card">
+      <div class="flow-head">
+        <div>
+          <p class="eyebrow dark">START A REVIEW</p>
+          <h2>Build your report</h2>
+        </div>
+        <div class="flow-progress" aria-label="Progress">
+          <div class="flow-progress-bar"><span id="flowFill"></span></div>
+          <span id="flowStepLabel">Step 1 of 4</span>
+        </div>
+      </div>
+
+      <div class="flow-steps" id="flowSteps">
+        <button type="button" class="flow-chip active" data-step="0"><span>1</span>Business</button>
+        <button type="button" class="flow-chip" data-step="1"><span>2</span>Market</button>
+        <button type="button" class="flow-chip" data-step="2"><span>3</span>Data</button>
+        <button type="button" class="flow-chip" data-step="3"><span>4</span>Launch</button>
+      </div>
+
+      <form id="uploadForm" class="flow-form">
+        <div class="flow-panel active" data-panel="0">
+          <div class="flow-question">
+            <label for="startupName">Your startup name</label>
+            <input id="startupName" class="flow-input" placeholder="e.g. Luna Beauty Boutique" value="My startup" autocomplete="organization">
+          </div>
+          <div class="flow-actions">
+            <div></div>
+            <button type="button" class="primary flow-next">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="flow-panel" data-panel="1">
+          <div class="flow-question">
+            <label for="industryName">Your industry</label>
+            <p>Used for news and competitor search.</p>
+            <input id="industryName" class="flow-input" placeholder="e.g. Boutique cosmétiques, Tunis" value="Online retail">
+          </div>
+          <div class="flow-hints">
+            <button type="button" class="hint" data-fill="industryName" data-value="Coffee shop, Sfax">Coffee shop</button>
+            <button type="button" class="hint" data-fill="industryName" data-value="Boutique cosmétiques, Tunis">Beauty boutique</button>
+            <button type="button" class="hint" data-fill="industryName" data-value="Fashion retail, Tunis">Fashion</button>
+            <button type="button" class="hint" data-fill="industryName" data-value="Consumer electronics retail, Tunis">Electronics</button>
+          </div>
+          <div class="flow-actions">
+            <button type="button" class="ghost flow-back">Back</button>
+            <button type="button" class="primary flow-next">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="flow-panel" data-panel="2">
+          <div class="flow-question">
+            <label>Your data</label>
+            <p>Use a sample or your monthly CSV.</p>
+          </div>
+          <div class="flow-data-grid">
+            <div class="flow-data-card">
+              <div class="flow-card-title"><span class="mini-dot"></span>Quick demo</div>
+              <label for="sampleSelect" class="sr-only">Sample scenario</label>
+              <select id="sampleSelect" class="flow-select"><option value="artisana">Artisana · warning signals (demo)</option><option value="steady">Steady online shop · synthetic</option><option value="growth">Growing online shop · synthetic</option><option value="pressure">Cash pressure · synthetic</option><option value="retention">Retention drop · synthetic</option><option value="fashion_boutique">Fashion boutique · synthetic</option><option value="beauty_store">Beauty store · synthetic</option><option value="electronics_shop">Electronics shop · synthetic</option><option value="coffee_food_shop">Coffee & food shop · synthetic</option><option value="home_goods">Home goods shop · synthetic</option></select>
+              <button id="sampleBtn" type="button" class="primary flow-full">Open sample report <span>↗</span></button>
+              <p class="flow-mini">Fictional test data.</p>
+            </div>
+            <div class="flow-data-card">
+              <div class="flow-card-title"><span class="mini-dot alt"></span>Your CSV</div>
+              <label class="file flow-file" for="csvFile"><span class="file-icon">↑</span><span id="fileName">Choose monthly CSV</span><input id="csvFile" type="file" accept=".csv,text/csv"></label>
+              <p class="flow-mini">Columns: <code>month,revenue,expenses,ad_spend,new_customers,previous_customers,returned_customers,cash_end</code></p>
+            </div>
+          </div>
+          <div class="flow-actions">
+            <button type="button" class="ghost flow-back">Back</button>
+            <button type="button" class="primary flow-next">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="flow-panel" data-panel="3">
+          <div class="flow-question">
+            <label>Optional signals <span class="flow-optional">optional</span></label>
+          </div>
+          <div class="source-inputs flow-source-grid">
+            <div class="upload-title"><label for="competitorUrl">Competitor promo/delivery URL</label><input id="competitorUrl" type="url" placeholder="https://competitor.example/promotions"></div>
+            <label class="file" for="commentsFile"><span class="file-icon">＋</span><span id="commentsFileName">Add comments CSV</span><input id="commentsFile" type="file" accept=".csv,text/csv"></label>
+            <p class="source-explanation">Use a specific promo page for soldes.</p>
+          </div>
+          <div class="flow-actions">
+            <button type="button" class="ghost flow-back">Back</button>
+            <button class="secondary flow-launch" type="submit">Analyze my data <span>↗</span></button>
+          </div>
+        </div>
+      </form>
+
+      <details class="csv-help flow-details"><summary>CSV format & samples</summary><p>Columns: <code>month, revenue, expenses, ad_spend, new_customers, previous_customers, returned_customers, cash_end</code>. At least 5 months. Comma, semicolon and French decimals accepted.</p><div class="download-list"><a href="/static/example.csv" download>Artisana demo</a><a href="/static/examples/steady.csv" download>Steady scenario</a><a href="/static/examples/growth.csv" download>Growth scenario</a><a href="/static/examples/pressure.csv" download>Cash pressure scenario</a><a href="/static/examples/retention.csv" download>Retention scenario</a><a href="/static/examples/fashion_boutique.csv" download>Fashion boutique</a><a href="/static/examples/beauty_store.csv" download>Beauty store</a><a href="/static/examples/electronics_shop.csv" download>Electronics shop</a><a href="/static/examples/coffee_food_shop.csv" download>Coffee & food shop</a><a href="/static/examples/home_goods.csv" download>Home goods shop</a><a href="/static/examples/comments_synthetic.csv" download>Synthetic comment sample</a><a href="/static/examples/comments_coffee_synthetic.csv" download>Coffee shop comment sample</a></div></details>
+      <details class="source-help flow-details"><summary>Public source examples</summary><div id="realSources" class="real-sources">Loading…</div><p>Examples only. First run saves a baseline; later runs compare. Sites may block automated access.</p></details>
+      <p id="error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <div id="loader" class="loader" hidden><span class="pulse"></span><div><b id="loaderText">Preparing your review</b><small>Reading your data.</small></div></div>
+  <div class="report-label" id="reportLabel" hidden><span class="report-overline">ANALYSIS REPORT</span><span id="reportMeta"></span><span id="dataDisclaimer" class="data-disclaimer"></span></div>
+  <section class="stage" id="s-inside"></section>
+  <section class="stage" id="s-outside"></section>
+  <section class="stage" id="s-alert"></section>
+  <section class="stage" id="s-test"></section>
+  <section class="stage" id="s-advice"></section>
+  <section class="stage" id="s-future"></section>
+</main>
+<footer><div class="footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>tripwire<small>BUSINESS INTELLIGENCE</small></span></a><p>Decision support, not financial advice. Samples are fictional.</p><span class="footer-note">TUNISIA · FOUNDER-LED</span></div></footer>
+<script src="/static/app.js?v=20261127-13"></script>
+</body>
+</html>

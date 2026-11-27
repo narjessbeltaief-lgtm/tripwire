@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">A founder working at a desk in a warm boutique office</title>
+  <desc id="heroDesc">Original vintage-style illustration: a Tunisian founder reviews a simple dashboard on a laptop, with a window, plant, coffee and a coral signal line.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF2E3"/>
+      <stop offset="1" stop-color="#EEDCC4"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFE3E6"/>
+      <stop offset=".62" stop-color="#F3DCC0"/>
+      <stop offset="1" stop-color="#E9C9A6"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A4B"/>
+      <stop offset="1" stop-color="#A9682F"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24433F"/>
+      <stop offset="1" stop-color="#17312F"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6C98F"/>
+      <stop offset="1" stop-color="#E7A6A0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".055"/>
+      </feComponentTransfer>
+    </filter>
+    <clipPath id="windowClip">
+      <path d="M64 352V150c0-50 40-90 90-90s90 40 90 90v202z"/>
+    </clipPath>
+  </defs>
+
+  <!-- wall -->
+  <rect width="800" height="560" fill="url(#wall)"/>
+  <g opacity=".22" stroke="#C98A4B" stroke-width="1">
+    <path d="M0 96h800M0 196h800M0 296h800"/>
+    <path d="M120 0v370M300 0v370M640 0v370"/>
+  </g>
+
+  <!-- window -->
+  <path d="M54 364V146c0-55 44-99 99-99s99 44 99 99v218z" fill="#D2BCA2"/>
+  <g clip-path="url(#windowClip)">
+    <rect x="64" y="56" width="180" height="298" fill="url(#sky)"/>
+    <circle cx="192" cy="128" r="34" fill="url(#sun)" opacity=".9"/>
+    <path d="M64 300l38-44 28 22 30-48 40 52 26-22 28 34v66H64z" fill="#7E9C7A" opacity=".55"/>
+    <path d="M64 330l52-34 40 20 40-30 48 30v42H64z" fill="#C97F77" opacity=".5"/>
+    <path d="M64 352h180v24H64z" fill="#A9682F" opacity=".45"/>
+  </g>
+  <path d="M54 364V146c0-55 44-99 99-99s99 44 99 99v218" fill="none" stroke="#A9682F" stroke-width="9"/>
+  <path d="M153 56v306M64 212h180" stroke="#A9682F" stroke-width="6" opacity=".8"/>
+  <path d="M32 366h244" stroke="#8E5A2E" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- light beam -->
+  <path d="M210 120l310 260H250z" fill="#F6C98F" opacity=".13" filter="url(#soft)"/>
+
+  <!-- signal thread -->
+  <path d="M44 430C170 386 224 402 316 386s150-66 264-44 104 48 176 26" fill="none" stroke="#C97F77" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <circle cx="580" cy="342" r="7" fill="#D96E5C"/>
+  <circle cx="580" cy="342" r="15" fill="none" stroke="#D96E5C" stroke-width="2" opacity=".4"/>
+
+  <!-- desk -->
+  <path d="M0 382h800v178H0z" fill="url(#desk)"/>
+  <path d="M0 382h800" stroke="#8E5A2E" stroke-width="8"/>
+  <path d="M0 428h800" stroke="#8E5A2E" stroke-width="2" opacity=".35"/>
+
+  <!-- plant -->
+  <g transform="translate(660 278)">
+    <path d="M30 96c-16-24-22-58-6-78 14 20 18 50 10 78z" fill="#5B7A57"/>
+    <path d="M38 96c6-30 24-52 48-58-4 26-22 48-44 58z" fill="#7E9C7A"/>
+    <path d="M28 96c-20-14-40-16-54-8 12 18 32 26 54 20z" fill="#A8C7A0"/>
+    <path d="M8 94h58l-8 46H16z" fill="#C97F77"/>
+    <path d="M8 94h58l-2 10H10z" fill="#E7A6A0"/>
+  </g>
+
+  <!-- notebook and cup -->
+  <g transform="translate(596 350)">
+    <rect x="0" y="18" width="94" height="54" rx="7" fill="#FFF9EF" stroke="#D2BCA2" stroke-width="3"/>
+    <path d="M10 34h58M10 46h42" stroke="#C98A4B" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <rect x="70" y="8" width="44" height="48" rx="8" fill="#E7A6A0" stroke="#C97F77" stroke-width="3"/>
+    <path d="M114 20h10c8 0 8 18 0 18h-10" fill="none" stroke="#C97F77" stroke-width="3"/>
+    <path d="M78 2c4-6 10-6 14 0M90 2c4-6 10-6 14 0" fill="none" stroke="#FFF9EF" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+  </g>
+
+  <!-- founder -->
+  <g>
+    <!-- hair back / bun -->
+    <circle cx="566" cy="158" r="36" fill="#3D2B1F"/>
+    <path d="M496 214c-6-62 28-108 76-108s80 42 76 106c-2 34-16 58-38 72h-80c-22-16-32-40-34-70z" fill="#3D2B1F"/>
+    <!-- neck -->
+    <path d="M522 236h58v54c-14 14-44 14-58 0z" fill="#B97A5C"/>
+    <!-- face -->
+    <ellipse cx="550" cy="202" rx="55" ry="60" fill="#C98E6E"/>
+    <path d="M496 198c2-46 26-68 56-68 32 0 54 24 56 68-10-18-26-28-56-28s-46 10-56 28z" fill="#3D2B1F"/>
+    <path d="M512 218c8 4 18 4 26 0M562 218c8 4 18 4 26 0" stroke="#3D2B1F" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <path d="M536 246c8 8 22 8 30 0" stroke="#8E4E3F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="518" cy="230" r="8" fill="#E7A6A0" opacity=".45"/>
+    <circle cx="584" cy="230" r="8" fill="#E7A6A0" opacity=".45"/>
+    <!-- earring -->
+    <circle cx="602" cy="226" r="5" fill="#C98A4B"/>
+    <!-- top / shoulders -->
+    <path d="M474 382c2-70 34-110 78-110s80 38 84 110z" fill="#D98B7F"/>
+    <path d="M514 292c10 22 24 32 38 32s30-10 40-32" fill="none" stroke="#C97F77" stroke-width="4" opacity=".6"/>
+    <!-- arms -->
+    <path d="M488 320c-28 16-44 40-48 64" fill="none" stroke="#C98E6E" stroke-width="27" stroke-linecap="round"/>
+    <path d="M612 318c26 18 38 38 40 62" fill="none" stroke="#C98E6E" stroke-width="27" stroke-linecap="round"/>
+    <!-- hands -->
+    <ellipse cx="438" cy="390" rx="20" ry="13" fill="#C98E6E" transform="rotate(-12 438 390)"/>
+    <ellipse cx="654" cy="384" rx="20" ry="13" fill="#C98E6E" transform="rotate(12 654 384)"/>
+  </g>
+
+  <!-- laptop -->
+  <g transform="translate(270 286)">
+    <rect x="0" y="0" width="218" height="146" rx="12" fill="#2A211B"/>
+    <rect x="8" y="8" width="202" height="122" rx="7" fill="url(#screen)"/>
+    <!-- simple dashboard, no readable text -->
+    <path d="M24 34h52M24 48h34" stroke="#F7EFE2" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M24 96l28-22 24 12 28-32 30 18 28-30" fill="none" stroke="#A8C7A0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="162" cy="42" r="10" fill="#E7A6A0"/>
+    <path d="M146 104h36M146 114h24" stroke="#C98A4B" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="M-18 146h254l-12 22H-6z" fill="#E8D6BF" stroke="#B89A76" stroke-width="2"/>
+    <path d="M94 156h30" stroke="#B89A76" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- foreground desk shadow -->
+  <path d="M0 382h800v16H0z" fill="#7A4E2A" opacity=".22"/>
+
+  <!-- paper grain -->
+  <rect width="800" height="560" filter="url(#grain)" opacity=".55"/>
+</svg>
