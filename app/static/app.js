@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmt = (n, d = 0) => n == null ? '-' : Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/,/g, ' ');
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mlabel = m => MONTHS[parseInt(m.slice(5, 7), 10) - 1] || m;
-const C = {red: '#D23A3F', teal: '#0A7F73', ink: '#0F1B3D', muted: '#5B6785', line: '#E3DFD6'};
+const C = {red: 'var(--danger)', teal: 'var(--accent)', ink: 'var(--ink)', muted: 'var(--muted-2)', line: 'var(--line)'};
 const TOPIC = {shipping_price: 'Shipping price', product_quality: 'Product quality', delivery_delay: 'Delivery delay', product_price: 'Product price', other: 'Other'};
 const UNIT = {retention: '%', cac: ' DT', revenue: ' DT', profit: ' DT'};
 let DATA = null;
@@ -32,7 +32,7 @@ function lineChart({labels, series, marks = [], yFmt = v => fmt(v), w = 420, h =
   series.forEach(s => {
     g += `<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${s.values.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`;
   });
-  marks.forEach(mk => { g += `<circle cx="${X(mk.i)}" cy="${Y(mk.v)}" r="6" fill="#fff" stroke="${mk.color || C.red}" stroke-width="3"/>`; });
+  marks.forEach(mk => { g += `<circle cx="${X(mk.i)}" cy="${Y(mk.v)}" r="6" fill="var(--surface)" stroke="${mk.color || C.red}" stroke-width="3"/>`; });
   return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
 }
 
@@ -132,8 +132,14 @@ function paintTest(sc, pj) {
   const idx = Array.from({length: 13}, (_, i) => i);
   const zero = arr => { const i = arr.findIndex(v => v <= 0); return i < 0 ? [] : [{i, v: 0, color: null}]; };
   const gain = sc.runway_gain;
+  const nowTxt = sc.runway_now == null ? '—' : fmt(sc.runway_now, 1) + ' months';
+  const newTxt = sc.runway_months == null ? 'No loss' : fmt(sc.runway_months, 1) + ' months';
+  const gainTxt = gain == null ? '' : (gain >= 0 ? '+' : '') + fmt(gain, 1) + ' months';
   $('testOut').innerHTML = `
-    <div class="result"><span class="old">Today: ${sc.runway_now == null ? '-' : fmt(sc.runway_now, 1)} months</span><span class="big">${sc.runway_months == null ? 'No loss' : fmt(sc.runway_months, 1)}<small style="font-size:22px"> months</small></span><span style="color:var(--teal);font-weight:600">${gain == null ? '' : (gain >= 0 ? '+' : '') + fmt(gain, 1) + ' months'}</span></div>
+    <div class="result">
+      <div class="result-stat"><span>Today</span><b>${nowTxt}</b></div>
+      <div class="result-stat is-new"><span>New plan</span><b>${newTxt}</b>${gainTxt ? `<em>${gainTxt}</em>` : ''}</div>
+    </div>
     <p style="font-size:14px;color:var(--muted)">Monthly loss: ${fmt(sc.monthly_loss_now)} DT &rarr; ${fmt(sc.monthly_loss)} DT</p>
     ${lineChart({labels: idx.map(String), series: [{values: pj.baseline, color: C.red}, {values: pj.scenario, color: C.teal}], marks: [sc.runway_now, sc.runway_months].map((r, k) => r != null && r <= 12 ? {i: r, v: 0, color: k ? C.teal : C.red} : null).filter(Boolean), w: 520, h: 230, every: 2, yMin: 0})}
     <p style="font-size:13px;color:var(--muted);margin-top:4px"><span style="color:${C.red}">&#9632;</span> Today's plan &nbsp; <span style="color:${C.teal}">&#9632;</span> New plan &nbsp; (months from today, cash in DT)</p>
@@ -174,15 +180,15 @@ function renderAdvice(d) {
 
 function renderFuture() {
   const roadmap = [
-    ['User accounts', 'Save and compare reports.'],
-    ['Weekly automatic runs', 'Schedule competitor checks.'],
-    ['Accounting tool connections', 'Import cash and costs directly.'],
-    ['Arabic and dialect support', 'Read Arabic and Tunisian comments.']
+    ['User accounts', 'Save each report and compare your own months over time.'],
+    ['Weekly automatic runs', 'Schedule the watch so a competitor change is caught without clicking Run.'],
+    ['Accounting tool connections', 'Import cash and costs directly instead of uploading a CSV.'],
+    ['Arabic and dialect support', 'Read comments in Arabic and Tunisian dialect with the same number checks.']
   ];
-  const cards = roadmap.map(([title, text], i) => `<div class="box"><span class="road-num">0${i + 1}</span><h3>${esc(title)}</h3><p class="sub" style="margin:0">${esc(text)}</p></div>`).join('');
+  const cards = roadmap.map(([title, text], i) => `<div class="box roadmap-card"><span class="road-num">0${i + 1}</span><h3>${esc(title)}</h3><p class="sub" style="margin:0">${esc(text)}</p><button class="roadmap-status" type="button" data-roadmap="${i}"><span></span>Future capability</button></div>`).join('');
   $('s-future').innerHTML = `
-    <h2>Roadmap</h2>
-    <p class="sub">Next steps.</p>
+    <h2>Future roadmap</h2>
+    <p class="sub">Planned product directions. These are future capabilities, not current errors or bugs.</p>
     <div class="roadmap">${cards}</div>
     <p class="proof">Available now: CSV analysis, alarms, market signals, scenario tests, verified LLM reading.</p>`;
 }
@@ -192,7 +198,9 @@ const STAGES = [['s-inside', 'Calculating metrics'], ['s-outside', 'Collecting s
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function show(d) {
   DATA = d;
+  updateOverview(d);
   $('reportLabel').hidden = false;
+  $('reportNav').hidden = false;
   $('reportMeta').textContent = `${d.startup} · ${d.summary.month_first} to ${d.summary.month_last} · generated ${d.generated}`;
   $('dataDisclaimer').textContent = DATA_ORIGIN;
   document.querySelectorAll('.stage').forEach(s => s.classList.remove('show'));
@@ -226,6 +234,7 @@ function fail(msg) { $('loader').hidden = true; const e = $('error'); e.textCont
 async function call(url, opts) {
   $('loader').hidden = false; $('loaderText').textContent = 'Preparing your analysis'; $('error').hidden = true;
   $('reportLabel').hidden = true;
+  $('reportNav').hidden = true;
   document.querySelectorAll('.stage').forEach(s => s.classList.remove('show'));
   try {
     const r = await fetch(url, opts);
@@ -273,6 +282,21 @@ $('uploadForm').addEventListener('submit', e => {
   call('/api/analyze', {method: 'POST', body: fd});
 });
 $('printBtn').addEventListener('click', () => window.print());
+function updateOverview(d) {
+  const cards = document.querySelectorAll('.metric-card strong');
+  const smalls = document.querySelectorAll('.metric-card small');
+  const status = document.querySelector('.live-label');
+  const statusTitle = document.querySelector('.status-card h2');
+  if (cards[0]) cards[0].textContent = d.summary.runway_months == null ? 'No loss' : `${fmt(d.summary.runway_months, 1)} mo`;
+  if (cards[1]) cards[1].textContent = `${fmt(d.summary.retention_now)}%`;
+  if (cards[2]) cards[2].textContent = String(d.flags.length);
+  if (smalls[0]) smalls[0].textContent = `${fmt(d.summary.monthly_loss)} DT / month`;
+  if (smalls[1]) smalls[1].textContent = `${fmt(d.summary.retention_drop_points, 0)} pt change`;
+  if (smalls[2]) smalls[2].textContent = d.flags.length ? 'Active risk signals' : 'No active alarm';
+  if (status) status.innerHTML = '<i></i>Report ready';
+  if (statusTitle) statusTitle.textContent = `${esc(d.startup)} review is ready`;
+}
+
 function badge(text, cls, note) {
   const b = $('aiBadge'); b.textContent = text; b.className = 'badge' + cls; b.title = note || '';
   const n = $('llmNote'); n.hidden = !note; n.textContent = note || '';
@@ -302,19 +326,19 @@ $('checkLlmBtn').addEventListener('click', checkLLM);
 // ===== Flow stepper =====
 (function initFlow(){
   const panels = Array.from(document.querySelectorAll('.flow-panel'));
-  const chips = Array.from(document.querySelectorAll('.flow-chip'));
+  const chips = Array.from(document.querySelectorAll('.flow-step'));
   const fill = document.getElementById('flowFill');
   const label = document.getElementById('flowStepLabel');
   if (!panels.length || !fill) return;
   let step = 0;
-  function showStep(n){
+  function showStep(n, shouldScroll = true){
     step = Math.max(0, Math.min(panels.length - 1, n));
     panels.forEach((p,i)=>p.classList.toggle('active', i===step));
     chips.forEach((c,i)=>{ c.classList.toggle('active', i===step); c.classList.toggle('done', i<step); });
     fill.style.width = ((step+1)/panels.length*100) + '%';
     if (label) label.textContent = `Step ${step+1} of ${panels.length}`;
-    const top = document.querySelector('.flow-card');
-    if (top) top.scrollIntoView({behavior:'smooth', block:'nearest'});
+    const top = document.querySelector('.workbench');
+    if (shouldScroll && top) top.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
   document.querySelectorAll('.flow-next').forEach(b=>b.addEventListener('click', ()=>{
     if (step === 0 && !$('startupName').value.trim()) { $('startupName').focus(); return; }
@@ -323,14 +347,14 @@ $('checkLlmBtn').addEventListener('click', checkLLM);
   }));
   document.querySelectorAll('.flow-back').forEach(b=>b.addEventListener('click', ()=>showStep(step-1)));
   chips.forEach(c=>c.addEventListener('click', ()=>showStep(parseInt(c.dataset.step,10)||0)));
-  document.querySelectorAll('.hint[data-fill]').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('.choice[data-fill], .hint[data-fill]').forEach(b=>b.addEventListener('click', ()=>{
     const el = document.getElementById(b.dataset.fill);
     if (el) { el.value = b.dataset.value || ''; el.dispatchEvent(new Event('input',{bubbles:true})); el.focus(); }
   }));
   document.querySelectorAll('.flow-input').forEach(inp=>inp.addEventListener('keydown', e=>{
     if (e.key === 'Enter') { e.preventDefault(); const next = inp.closest('.flow-panel')?.querySelector('.flow-next'); if (next) next.click(); }
   }));
-  showStep(0);
+  showStep(0, false);
 })();
 
 
@@ -341,24 +365,56 @@ $('checkLlmBtn').addEventListener('click', checkLLM);
   const saved = localStorage.getItem('tripwire-theme-v2');
   function apply(theme){
     root.setAttribute('data-theme', theme);
-    if (btn) { btn.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark'; btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+    if (btn) { btn.textContent = '◐'; btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#11140f' : '#f6f5f0');
   }
   apply(saved || 'light');
   btn?.addEventListener('click', ()=>{ const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; localStorage.setItem('tripwire-theme-v2', next); apply(next); });
 })();
 
 
-// ===== Pointer glow for the flow card =====
-(function initGlow(){
-  const card = document.querySelector('.flow-card');
-  if (!card) return;
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-    card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+// ===== Overview demo shortcut =====
+(function initOverviewDemo(){
+  const btn = document.getElementById('overviewSampleBtn');
+  const sample = document.getElementById('sampleBtn');
+  if (!btn || !sample) return;
+  btn.addEventListener('click', () => {
+    const start = document.getElementById('start');
+    start?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    setTimeout(() => {
+      const market = document.querySelector('[data-step="1"]');
+      market?.click();
+    }, 350);
   });
-  card.addEventListener('pointerleave', () => {
-    card.style.setProperty('--mx', '50%');
-    card.style.setProperty('--my', '0%');
-  });
+})();
+
+// ===== No decorative cursor effect: keep the workspace calm and precise =====
+
+
+// ===== Sidebar navigation =====
+(function initSideNav(){
+  const links = Array.from(document.querySelectorAll('.side-nav a'));
+  if (!links.length) return;
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  links.forEach(a => a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    if (a.getAttribute('href').startsWith('#s-') && !target.classList.contains('show')) {
+      e.preventDefault();
+      document.getElementById('start')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+      return;
+    }
+    links.forEach(l => l.classList.toggle('active', l === a));
+  }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const link = links.find(l => l.getAttribute('href') === '#' + entry.target.id);
+        if (link) links.forEach(l => l.classList.toggle('active', l === link));
+      });
+    }, {rootMargin: '-15% 0px -70% 0px'});
+    targets.forEach(t => io.observe(t));
+  }
 })();
